@@ -120,9 +120,9 @@ export default function Products() {
       key: 'suppliers', 
       label: 'Suppliers',
       render: (product) => (
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-2">
           {product.suppliers.map(s => (
-            <span key={s.supplier.supplierID} className="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">
+            <span key={s.supplier.supplierID} className="px-3 py-1 bg-gradient-to-r from-orange-400 to-amber-400 text-white rounded-lg text-xs font-bold shadow-md">
               {s.supplier.supplierDesc}
             </span>
           ))}
@@ -132,32 +132,44 @@ export default function Products() {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="bg-white rounded-xl shadow-lg p-6 border border-slate-200">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-bold text-slate-800">Product Management</h2>
+    <div className="max-w-7xl mx-auto">
+      <div className="glass-card rounded-3xl shadow-2xl p-8 border-2 border-white/20">
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h2 className="text-4xl font-black bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 bg-clip-text text-transparent">
+              📦 Product Management
+            </h2>
+            <p className="text-gray-600 mt-2 font-medium">Manage products and supplier associations</p>
+          </div>
           <button
             onClick={handleAdd}
-            className="px-6 py-3 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-all duration-200 shadow-md hover:shadow-lg font-medium"
+            className="btn-primary bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 hover:from-pink-600 hover:via-rose-600 hover:to-red-600"
           >
-            + Add Product
+            ➕ Add Product
           </button>
         </div>
 
-        <div className="mb-6">
-          <input
-            type="text"
-            placeholder="🔍 Search products..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
-          />
+        <div className="mb-8">
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="🔍 Search products by description or ID..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="input-modern"
+            />
+            <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-yellow-600"></div>
-            <p className="mt-4 text-slate-600">Loading products...</p>
+          <div className="text-center py-20">
+            <div className="inline-block animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-pink-500"></div>
+            <p className="mt-6 text-xl text-gray-600 font-semibold">Loading products...</p>
           </div>
         ) : (
           <Table
@@ -178,27 +190,27 @@ export default function Products() {
         }}
         title={editingProduct ? 'Edit Product' : 'Add Product'}
       >
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Product Description *
+            <label className="block text-sm font-bold text-gray-700 mb-3">
+              Product Description <span className="text-red-500 text-lg">*</span>
             </label>
             <input
               type="text"
               value={formData.ProdDesc}
               onChange={(e) => setFormData({ ...formData, ProdDesc: e.target.value })}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-yellow-500 focus:border-transparent"
+              className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-pink-200 focus:border-pink-400 transition-all duration-200 bg-gray-50 focus:bg-white font-medium"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-2">
-              Suppliers *
+            <label className="block text-sm font-bold text-gray-700 mb-3">
+              Suppliers <span className="text-red-500 text-lg">*</span>
             </label>
-            <div className="border border-slate-300 rounded-lg p-3 max-h-48 overflow-y-auto">
+            <div className="border-2 border-gray-200 rounded-xl p-4 max-h-64 overflow-y-auto bg-gray-50">
               {suppliers.map(supplier => (
-                <label key={supplier.supplierID} className="flex items-center gap-2 py-2 hover:bg-slate-50 px-2 rounded cursor-pointer">
+                <label key={supplier.supplierID} className="flex items-center gap-3 py-3 px-3 hover:bg-gradient-to-r hover:from-pink-50 hover:to-rose-50 rounded-lg cursor-pointer transition-all duration-200 group">
                   <input
                     type="checkbox"
                     checked={formData.supplierIDs.includes(supplier.supplierID)}
@@ -215,20 +227,20 @@ export default function Products() {
                         });
                       }
                     }}
-                    className="w-4 h-4 text-yellow-600 rounded focus:ring-yellow-500"
+                    className="w-5 h-5 text-pink-600 rounded focus:ring-pink-500 cursor-pointer"
                   />
-                  <span className="text-sm">{supplier.supplierDesc}</span>
+                  <span className="text-sm font-medium text-gray-700 group-hover:text-pink-600 transition-colors">{supplier.supplierDesc}</span>
                 </label>
               ))}
             </div>
           </div>
 
-          <div className="flex gap-3 pt-4">
+          <div className="flex gap-4 pt-6 border-t-2 border-gray-100">
             <button
               type="submit"
-              className="flex-1 px-4 py-2 bg-yellow-600 text-white rounded-lg hover:bg-yellow-700 transition-colors font-medium"
+              className="flex-1 px-6 py-4 bg-gradient-to-r from-pink-600 via-rose-600 to-red-600 text-white rounded-xl hover:from-pink-700 hover:via-rose-700 hover:to-red-700 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 active:scale-95 font-bold text-lg"
             >
-              {editingProduct ? 'Update' : 'Create'}
+              {editingProduct ? '✔️ Update' : '✨ Create'}
             </button>
             <button
               type="button"
@@ -237,9 +249,9 @@ export default function Products() {
                 setEditingProduct(null);
                 setFormData({ ProdDesc: '', supplierIDs: [] });
               }}
-              className="flex-1 px-4 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition-colors font-medium"
+              className="flex-1 px-6 py-4 bg-gradient-to-r from-gray-400 to-gray-500 text-white rounded-xl hover:from-gray-500 hover:to-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 font-bold text-lg"
             >
-              Cancel
+              ❌ Cancel
             </button>
           </div>
         </form>

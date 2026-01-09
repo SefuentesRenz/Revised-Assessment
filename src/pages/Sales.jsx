@@ -232,36 +232,51 @@ export default function Sales() {
 
   return (
     <div className="max-w-7xl mx-auto">
-      <div className="bg-white rounded-xl shadow-lg p-6 border border-slate-200">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-bold text-slate-800">Sales Management</h2>
+      <div className="glass-card rounded-3xl shadow-2xl p-8 border-2 border-white/20">
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h2 className="text-4xl font-black bg-gradient-to-r from-indigo-500 via-blue-500 to-sky-500 bg-clip-text text-transparent">
+              🛒 Sales Management
+            </h2>
+            <p className="text-gray-600 mt-2 font-medium">Process and track sales transactions</p>
+          </div>
           <button
             onClick={handleAdd}
-            className="px-6 py-3 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-all duration-200 shadow-md hover:shadow-lg font-medium"
+            className="btn-primary bg-gradient-to-r from-indigo-500 via-blue-500 to-sky-500 hover:from-indigo-600 hover:via-blue-600 hover:to-sky-600"
           >
-            + New Sale
+            ➕ New Sale
           </button>
         </div>
 
-        <div className="mb-6">
-          <input
-            type="text"
-            placeholder="🔍 Search sales..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
-          />
+        <div className="mb-8">
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="🔍 Search sales by ID, customer, or cashier..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="input-modern"
+            />
+            <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-red-600"></div>
-            <p className="mt-4 text-slate-600">Loading sales...</p>
+          <div className="text-center py-20">
+            <div className="inline-block animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-indigo-500"></div>
+            <p className="mt-6 text-xl text-gray-600 font-semibold">Loading sales...</p>
           </div>
         ) : filteredSales.length === 0 ? (
-          <div className="text-center py-12 text-slate-500">
-            <div className="text-6xl mb-4">📭</div>
-            <p className="text-lg">No sales available</p>
+          <div className="text-center py-20">
+            <div className="inline-block p-8 glass-card rounded-3xl">
+              <div className="text-8xl mb-6 animate-bounce">📋</div>
+              <p className="text-2xl font-semibold text-gray-700">No sales available</p>
+              <p className="text-gray-500 mt-2">Create your first sale to get started</p>
+            </div>
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -339,15 +354,15 @@ export default function Sales() {
         size="large"
       >
         <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Customer *
+              <label className="block text-sm font-bold text-gray-700 mb-3">
+                Customer <span className="text-red-500 text-lg">*</span>
               </label>
               <select
                 value={formData.custID}
                 onChange={(e) => setFormData({ ...formData, custID: e.target.value })}
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-200 focus:border-indigo-400 transition-all duration-200 bg-gray-50 focus:bg-white font-medium cursor-pointer"
                 required
               >
                 <option value="">Select Customer</option>
@@ -360,13 +375,13 @@ export default function Sales() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Cashier *
+              <label className="block text-sm font-bold text-gray-700 mb-3">
+                Cashier <span className="text-red-500 text-lg">*</span>
               </label>
               <select
                 value={formData.cashierID}
                 onChange={(e) => setFormData({ ...formData, cashierID: e.target.value })}
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-200 focus:border-indigo-400 transition-all duration-200 bg-gray-50 focus:bg-white font-medium cursor-pointer"
                 required
               >
                 <option value="">Select Cashier</option>
@@ -379,34 +394,34 @@ export default function Sales() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-slate-700 mb-2">
-                Date *
+              <label className="block text-sm font-bold text-gray-700 mb-3">
+                Date <span className="text-red-500 text-lg">*</span>
               </label>
               <input
                 type="date"
                 value={formData.salesDate}
                 onChange={(e) => setFormData({ ...formData, salesDate: e.target.value })}
-                className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
+                className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-indigo-200 focus:border-indigo-400 transition-all duration-200 bg-gray-50 focus:bg-white font-medium"
                 required
               />
             </div>
           </div>
 
           <div>
-            <div className="flex justify-between items-center mb-3">
-              <label className="block text-sm font-medium text-slate-700">
-                Items *
+            <div className="flex justify-between items-center mb-4">
+              <label className="block text-sm font-bold text-gray-700">
+                Items <span className="text-red-500 text-lg">*</span>
               </label>
               <button
                 type="button"
                 onClick={addItem}
-                className="px-3 py-1 bg-green-600 text-white rounded text-sm hover:bg-green-700"
+                className="px-4 py-2 bg-gradient-to-r from-emerald-500 to-green-500 text-white rounded-lg text-sm font-semibold hover:from-emerald-600 hover:to-green-600 shadow-md hover:shadow-lg transition-all transform hover:scale-105"
               >
-                + Add Item
+                ➕ Add Item
               </button>
             </div>
 
-            <div className="space-y-3 max-h-96 overflow-y-auto">
+            <div className="space-y-4 max-h-96 overflow-y-auto p-2">
               {formData.items.map((item, index) => {
                 // Get list of already selected product IDs excluding current item
                 const selectedProductIDs = formData.items
@@ -419,12 +434,12 @@ export default function Sales() {
                 );
 
                 return (
-                  <div key={index} className="flex gap-3 items-start bg-slate-50 p-3 rounded-lg">
+                  <div key={index} className="flex gap-3 items-start bg-gradient-to-r from-purple-50 to-pink-50 p-4 rounded-xl border-2 border-purple-100 shadow-md">
                     <div className="flex-1">
                       <select
                         value={item.productID}
                         onChange={(e) => updateItem(index, 'productID', e.target.value)}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 bg-white"
                         required
                       >
                         <option value="">Select Product</option>
@@ -440,18 +455,18 @@ export default function Sales() {
                         )}
                       </select>
                     </div>
-                    <div className="w-24">
+                    <div className="w-28">
                       <input
                         type="number"
                         min="1"
                         value={item.quantity}
                         onChange={(e) => updateItem(index, 'quantity', e.target.value)}
                         placeholder="Qty"
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 bg-white"
                         required
                       />
                     </div>
-                    <div className="w-32">
+                    <div className="w-36">
                       <input
                         type="number"
                         step="0.01"
@@ -459,7 +474,7 @@ export default function Sales() {
                         value={item.unitPrice}
                         onChange={(e) => updateItem(index, 'unitPrice', e.target.value)}
                         placeholder="Price"
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                        className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg text-sm font-medium focus:ring-2 focus:ring-indigo-300 focus:border-indigo-400 bg-white"
                         required
                       />
                     </div>
@@ -467,7 +482,7 @@ export default function Sales() {
                       <button
                         type="button"
                         onClick={() => removeItem(index)}
-                        className="px-3 py-2 bg-red-100 text-red-600 rounded-lg hover:bg-red-200 text-sm"
+                        className="px-4 py-3 bg-gradient-to-r from-red-500 to-pink-500 text-white rounded-lg hover:from-red-600 hover:to-pink-600 text-sm font-bold shadow-md hover:shadow-lg transition-all"
                       >
                         ✕
                       </button>
@@ -478,12 +493,12 @@ export default function Sales() {
             </div>
           </div>
 
-          <div className="flex gap-3 pt-4 border-t">
+          <div className="flex gap-4 pt-6 border-t-2 border-gray-100">
             <button
               type="submit"
-              className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium"
+              className="flex-1 px-6 py-4 bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-600 text-white rounded-xl hover:from-indigo-700 hover:via-blue-700 hover:to-sky-700 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 active:scale-95 font-bold text-lg"
             >
-              {editingSale ? 'Update Sale' : 'Create Sale'}
+              {editingSale ? '✔️ Update Sale' : '✨ Create Sale'}
             </button>
             <button
               type="button"
@@ -492,9 +507,9 @@ export default function Sales() {
                 setEditingSale(null);
                 resetForm();
               }}
-              className="flex-1 px-4 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition-colors font-medium"
+              className="flex-1 px-6 py-4 bg-gradient-to-r from-gray-400 to-gray-500 text-white rounded-xl hover:from-gray-500 hover:to-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 font-bold text-lg"
             >
-              Cancel
+              ❌ Cancel
             </button>
           </div>
         </form>

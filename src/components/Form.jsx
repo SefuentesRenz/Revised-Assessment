@@ -25,18 +25,18 @@ export default function Form({ fields, initialData, onSubmit, onCancel }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-6">
       {fields.map((field) => (
-        <div key={field.name}>
-          <label className="block text-sm font-medium text-slate-700 mb-2">
-            {field.label} {field.required && <span className="text-red-500">*</span>}
+        <div key={field.name} className="group">
+          <label className="block text-sm font-bold text-gray-700 mb-3">
+            {field.label} {field.required && <span className="text-red-500 text-lg">*</span>}
           </label>
           {field.type === 'textarea' ? (
             <textarea
               value={formData[field.name] || ''}
               onChange={(e) => handleChange(field.name, e.target.value)}
               required={field.required}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-200 focus:border-purple-400 transition-all duration-200 bg-gray-50 focus:bg-white font-medium"
               rows={4}
             />
           ) : field.type === 'select' ? (
@@ -44,7 +44,7 @@ export default function Form({ fields, initialData, onSubmit, onCancel }) {
               value={formData[field.name] || ''}
               onChange={(e) => handleChange(field.name, e.target.value)}
               required={field.required}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-200 focus:border-purple-400 transition-all duration-200 bg-gray-50 focus:bg-white font-medium cursor-pointer"
             >
               <option value="">Select {field.label}</option>
               {field.options?.map(option => (
@@ -59,25 +59,25 @@ export default function Form({ fields, initialData, onSubmit, onCancel }) {
               value={formData[field.name] || ''}
               onChange={(e) => handleChange(field.name, e.target.value)}
               required={field.required}
-              className="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="w-full px-5 py-4 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-purple-200 focus:border-purple-400 transition-all duration-200 bg-gray-50 focus:bg-white font-medium"
             />
           )}
         </div>
       ))}
 
-      <div className="flex gap-3 pt-4">
+      <div className="flex gap-4 pt-6 border-t-2 border-gray-100">
         <button
           type="submit"
-          className="flex-1 px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium"
+          className="flex-1 px-6 py-4 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 text-white rounded-xl hover:from-purple-700 hover:via-pink-700 hover:to-indigo-700 transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:scale-105 active:scale-95 font-bold text-lg"
         >
-          {initialData ? 'Update' : 'Create'}
+          {initialData ? '✔️ Update' : '✨ Create'}
         </button>
         <button
           type="button"
           onClick={onCancel}
-          className="flex-1 px-4 py-2 bg-slate-200 text-slate-700 rounded-lg hover:bg-slate-300 transition-colors font-medium"
+          className="flex-1 px-6 py-4 bg-gradient-to-r from-gray-400 to-gray-500 text-white rounded-xl hover:from-gray-500 hover:to-gray-600 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105 active:scale-95 font-bold text-lg"
         >
-          Cancel
+          ❌ Cancel
         </button>
       </div>
     </form>

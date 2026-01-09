@@ -98,32 +98,44 @@ export default function Cashiers() {
   ];
 
   return (
-    <div className="max-w-6xl mx-auto">
-      <div className="bg-white rounded-xl shadow-lg p-6 border border-slate-200">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-3xl font-bold text-slate-800">Cashier Management</h2>
+    <div className="max-w-7xl mx-auto">
+      <div className="glass-card rounded-3xl shadow-2xl p-8 border-2 border-white/20">
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h2 className="text-4xl font-black bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 bg-clip-text text-transparent">
+              💼 Cashier Management
+            </h2>
+            <p className="text-gray-600 mt-2 font-medium">Manage and track cashier records</p>
+          </div>
           <button
             onClick={handleAdd}
-            className="px-6 py-3 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-all duration-200 shadow-md hover:shadow-lg font-medium"
+            className="btn-primary bg-gradient-to-r from-violet-500 via-purple-500 to-fuchsia-500 hover:from-violet-600 hover:via-purple-600 hover:to-fuchsia-600"
           >
-            + Add Cashier
+            ➕ Add Cashier
           </button>
         </div>
 
-        <div className="mb-6">
-          <input
-            type="text"
-            placeholder="🔍 Search cashiers..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-          />
+        <div className="mb-8">
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="🔍 Search cashiers by name or ID..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="input-modern"
+            />
+            <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
         </div>
 
         {loading ? (
-          <div className="text-center py-12">
-            <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-green-600"></div>
-            <p className="mt-4 text-slate-600">Loading cashiers...</p>
+          <div className="text-center py-20">
+            <div className="inline-block animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-purple-500"></div>
+            <p className="mt-6 text-xl text-gray-600 font-semibold">Loading cashiers...</p>
           </div>
         ) : (
           <Table
